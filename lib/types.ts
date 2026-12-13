@@ -18,4 +18,29 @@ export type Language = {
   quizzes: QuizItem[];
 };
  
+export type TopicCategory = "ツール" | "IT基礎";
+ 
+export type Term = {
+  word: string;
+  meaning: string;
+};
+ 
+export type TopicTable = {
+  headers: string[];
+  rows: string[][];
+};
+ 
+export type Topic = {
+  slug: string;
+  name: string;
+  category: TopicCategory;
+  tagline: string;
+  summary: string;
+  points: string[];
+  inThisApp: string;
+  terms: Term[];
+  table?: TopicTable;
+  quizzes: QuizItem[];
+};
+ 
 export type Progress = Record<string, number>;
