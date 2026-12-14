@@ -1,12 +1,20 @@
 import type { Topic } from "./types";
 import { VSCODE_QUIZZES } from "./topicQuizzes/vscode";
+import { VSCODE_QUIZZES_2 } from "./topicQuizzes/vscode2";
 import { VERCEL_QUIZZES } from "./topicQuizzes/vercel";
+import { VERCEL_QUIZZES_2 } from "./topicQuizzes/vercel2";
 import { GITHUB_QUIZZES } from "./topicQuizzes/github";
+import { GITHUB_QUIZZES_2 } from "./topicQuizzes/github2";
 import { CLAUDE_QUIZZES } from "./topicQuizzes/claude";
+import { CLAUDE_QUIZZES_2 } from "./topicQuizzes/claude2";
 import { NODEJS_QUIZZES } from "./topicQuizzes/nodejs";
+import { NODEJS_QUIZZES_2 } from "./topicQuizzes/nodejs2";
 import { GIT_QUIZZES } from "./topicQuizzes/git";
+import { GIT_QUIZZES_2 } from "./topicQuizzes/git2";
 import { SUPABASE_QUIZZES } from "./topicQuizzes/supabase";
+import { SUPABASE_QUIZZES_2 } from "./topicQuizzes/supabase2";
 import { SEINFRA_QUIZZES } from "./topicQuizzes/seinfra";
+import { SEINFRA_QUIZZES_2 } from "./topicQuizzes/seinfra2";
  
 export const TOPICS: Topic[] = [
   {
@@ -30,7 +38,7 @@ export const TOPICS: Topic[] = [
       { word: "ターミナル", meaning: "コマンドを文字で入力して実行する画面のこと。" },
       { word: "ソース管理", meaning: "Git の変更を確認し、コミットなどを行う機能のこと。" },
     ],
-    quizzes: VSCODE_QUIZZES,
+    quizzes: [...VSCODE_QUIZZES, ...VSCODE_QUIZZES_2],
   },
   {
     slug: "vercel",
@@ -54,7 +62,7 @@ export const TOPICS: Topic[] = [
       { word: "環境変数", meaning: "パスワードや接続先など、コードに直接書きたくない設定のこと。" },
       { word: "ドメイン", meaning: "インターネット上の住所のこと。例：xxx.vercel.app" },
     ],
-    quizzes: VERCEL_QUIZZES,
+    quizzes: [...VERCEL_QUIZZES, ...VERCEL_QUIZZES_2],
   },
   {
     slug: "github",
@@ -79,7 +87,7 @@ export const TOPICS: Topic[] = [
       { word: "Pull Request", meaning: "変更を取り込んでもらうための依頼のこと。レビューにも使う。" },
       { word: "README", meaning: "リポジトリの表紙になる、説明のファイルのこと。" },
     ],
-    quizzes: GITHUB_QUIZZES,
+    quizzes: [...GITHUB_QUIZZES, ...GITHUB_QUIZZES_2],
   },
   {
     slug: "claude",
@@ -102,7 +110,7 @@ export const TOPICS: Topic[] = [
       { word: "ハルシネーション", meaning: "AI が、もっともらしい誤りを答えてしまうこと。" },
       { word: "Claude Code", meaning: "ターミナルなどで使う、コーディング向けの Claude のこと。" },
     ],
-    quizzes: CLAUDE_QUIZZES,
+    quizzes: [...CLAUDE_QUIZZES, ...CLAUDE_QUIZZES_2],
   },
   {
     slug: "nodejs",
@@ -126,7 +134,7 @@ export const TOPICS: Topic[] = [
       { word: "package.json", meaning: "使うライブラリや実行コマンドを記録するファイルのこと。" },
       { word: "node_modules", meaning: "インストールしたライブラリが入るフォルダーのこと。" },
     ],
-    quizzes: NODEJS_QUIZZES,
+    quizzes: [...NODEJS_QUIZZES, ...NODEJS_QUIZZES_2],
   },
   {
     slug: "git",
@@ -151,7 +159,7 @@ export const TOPICS: Topic[] = [
       { word: "clone", meaning: "GitHub のリポジトリを、自分のパソコンにコピーすること。" },
       { word: ".gitignore", meaning: "Git に載せないファイルを指定するファイルのこと。" },
     ],
-    quizzes: GIT_QUIZZES,
+    quizzes: [...GIT_QUIZZES, ...GIT_QUIZZES_2],
   },
   {
     slug: "supabase",
@@ -177,13 +185,13 @@ export const TOPICS: Topic[] = [
       { word: "publishable key", meaning: "ブラウザで使うことを前提にした、公開用のキーのこと。" },
       { word: "secret key", meaning: "強い権限を持つキーのこと。絶対に公開しない。" },
     ],
-    quizzes: SUPABASE_QUIZZES,
+    quizzes: [...SUPABASE_QUIZZES, ...SUPABASE_QUIZZES_2],
   },
   {
     slug: "se-infra",
-    name: "SE とインフラエンジニアの違い",
+    name: "IT の基礎（SE とインフラエンジニアの違い）",
     category: "IT基礎",
-    tagline: "システムを「作る人」と「動かし続ける人」",
+    tagline: "IT の基本用語と、システムを「作る人」「動かし続ける人」の違い",
     summary:
       "システムエンジニア（SE）は、お客様の要望を聞いて、システムの仕組みを設計し、開発を進める役割です。インフラエンジニアは、システムが動く土台（サーバー、ネットワーク、クラウドなど）を作り、安定して動かし続ける役割です。会社によって、仕事の範囲は異なります。",
     points: [
@@ -192,6 +200,7 @@ export const TOPICS: Topic[] = [
       "どちらも必要で、協力して1つのシステムを動かす",
       "会社によって、役割の範囲は違う（SE がインフラも担当する場合もある）",
       "アプリ側と土台側の両方を知っていると、強みになる",
+      "システム開発は、要件定義 → 設計 → 開発 → テスト → 運用・保守 の順に進むことが多い",
     ],
     inThisApp:
       "画面とデータの仕組みを作った部分は、SE の仕事に近い体験でした。Vercel や Supabase を設定して、公開・運用した部分は、インフラの仕事に近い体験でした。",
@@ -203,6 +212,14 @@ export const TOPICS: Topic[] = [
       { word: "クラウド", meaning: "インターネット経由で、サーバーなどを借りて使う仕組みのこと。" },
       { word: "運用・監視", meaning: "システムが止まらないよう、動きを見守り、管理すること。" },
       { word: "障害対応", meaning: "トラブルの原因を調べ、復旧させること。" },
+      { word: "テスト", meaning: "作ったものが、要件どおり正しく動くか確かめること。" },
+      { word: "保守", meaning: "完成後に、不具合の修正や改善を行うこと。" },
+      { word: "クライアント", meaning: "サービスを使う側のこと。ブラウザなど。" },
+      { word: "フロントエンド / バックエンド", meaning: "利用者が触れる画面の部分と、裏側の処理やデータの部分のこと。" },
+      { word: "データベース", meaning: "データを整理して、保管・検索できる仕組みのこと。" },
+      { word: "IP アドレス", meaning: "ネットワーク上の機器を区別する、住所のような番号のこと。" },
+      { word: "HTTPS", meaning: "通信を暗号化して、安全にやりとりするための仕組みのこと。" },
+      { word: "バックアップ", meaning: "故障や誤操作に備えて、データのコピーを別の場所に取っておくこと。" },
     ],
     table: {
       headers: ["項目", "システムエンジニア（SE）", "インフラエンジニア"],
@@ -215,6 +232,6 @@ export const TOPICS: Topic[] = [
         ["大切な力", "要望を整理する力、設計力", "安定して動かし続ける力、トラブル対応力"],
       ],
     },
-    quizzes: SEINFRA_QUIZZES,
+    quizzes: [...SEINFRA_QUIZZES, ...SEINFRA_QUIZZES_2],
   },
 ];
