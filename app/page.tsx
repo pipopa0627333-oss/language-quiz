@@ -1,36 +1,41 @@
-import CompareTable from "../components/CompareTable";
-import LanguageGrid from "../components/LanguageGrid";
-import TopicGrid from "../components/TopicGrid";
+import Link from "next/link";
+import PageShell from "../components/PageShell";
+import { CATEGORIES } from "../lib/decor";
  
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl space-y-10 p-8">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold">プログラミングと IT の基礎を学ぶ</h1>
-        <p className="text-gray-600">
-          開発言語、開発で使うツール、IT の基礎知識を、解説とクイズで学べます。
-        </p>
+    <PageShell>
+      <header className="space-y-3 pt-6 text-center">
+        <p className="text-6xl">🍊</p>
+        <h1 className="text-3xl font-bold text-orange-600">
+          ITをたのしく学ぼう
+        </h1>
+        <p className="text-stone-600">まずは、学びたいジャンルを選んでね</p>
       </header>
  
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">開発言語を学ぶ</h2>
-        <LanguageGrid />
-      </section>
- 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">開発ツールを学ぶ</h2>
-        <TopicGrid category="ツール" />
-      </section>
- 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">IT の基礎を学ぶ</h2>
-        <TopicGrid category="IT基礎" />
-      </section>
- 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">5言語を比べる</h2>
-        <CompareTable />
-      </section>
-    </main>
+      <ul className="space-y-4">
+        {CATEGORIES.map((category) => (
+          <li key={category.id}>
+            <Link
+              href={`/study/${category.id}`}
+              className="flex items-center gap-4 rounded-3xl border-2 border-orange-300 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:bg-orange-100 hover:shadow-md"
+            >
+              <span className="text-5xl">{category.emoji}</span>
+              <span>
+                <span className="block text-xl font-bold text-orange-700">
+                  {category.title}
+                </span>
+                <span className="block text-sm font-medium text-orange-500">
+                  {category.subtitle}
+                </span>
+                <span className="mt-1 block text-sm text-stone-600">
+                  {category.description}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </PageShell>
   );
 }

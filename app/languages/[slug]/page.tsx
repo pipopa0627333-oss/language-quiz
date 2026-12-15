@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PageShell from "../../../components/PageShell";
 import Quiz from "../../../components/Quiz";
+import { emojiOf } from "../../../lib/decor";
 import { LANGUAGES } from "../../../lib/languages";
  
 type Props = {
@@ -16,57 +18,64 @@ export default async function LanguagePage({ params }: Props) {
   const language = LANGUAGES.find((lang) => lang.slug === slug);
  
   if (!language) {
-	notFound();
+    notFound();
   }
  
   return (
-	<main className="mx-auto max-w-3xl space-y-8 p-8">
-  	<Link href="/" className="text-sm text-blue-600 hover:underline">
-    	← 言語一覧へ戻る
-  	</Link>
+    <PageShell>
+      <Link
+        href="/study/code"
+        className="text-sm font-medium text-orange-600 hover:underline"
+      >
+        ← コード勉強にもどる
+      </Link>
  
-  	<header className="space-y-2">
-    	<h1 className="text-3xl font-bold">{language.name}</h1>
-    	<p className="text-gray-600">{language.tagline}</p>
-    	<p className="text-sm text-gray-500">
-      	{language.typing}　／　拡張子：{language.fileExt}
-    	</p>
-  	</header>
+      <header className="space-y-2 text-center">
+        <p className="text-6xl">{emojiOf(language.slug)}</p>
+        <h1 className="text-3xl font-bold text-orange-600">{language.name}</h1>
+        <p className="text-stone-600">{language.tagline}</p>
+      </header>
  
-  	<section className="space-y-2">
-    	<h2 className="text-xl font-semibold">特徴</h2>
-    	<ul className="list-disc space-y-1 pl-5">
-      	{language.points.map((point) => (
-        	<li key={point}>{point}</li>
-      	))}
-    	</ul>
-  	</section>
+      <section className="space-y-3 rounded-3xl border-2 border-orange-100 bg-white p-5 shadow-sm">
+        <h2 className="text-lg font-bold text-orange-700">📖 概要</h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
+          {language.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <p className="text-xs text-stone-500">
+          {language.typing}　／　拡張子：{language.fileExt}
+        </p>
+      </section>
  
-  	<section className="space-y-2">
-    	<h2 className="text-xl font-semibold">主な用途</h2>
-    	<ul className="flex flex-wrap gap-2">
-      	{language.usage.map((u) => (
-        	<li
-          	key={u}
-          	className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800"
-        	>
-          	{u}
-        	</li>
-      	))}
-    	</ul>
-  	</section>
+      <Quiz slug={language.slug} quizzes={language.quizzes} />
  
-  	<section className="space-y-2">
-    	<h2 className="text-xl font-semibold">Hello World</h2>
-    	<pre className="overflow-x-auto rounded bg-gray-900 p-4 text-sm text-gray-100">
-          <code>{language.helloWorld}</code>
-    	</pre>
-  	</section>
- 
-  	<section className="space-y-3">
-    	<h2 className="text-xl font-semibold">クイズ</h2>
-    	<Quiz slug={language.slug} quizzes={language.quizzes} />
-  	</section>
-	</main>
+      <details className="rounded-3xl border-2 border-orange-100 bg-white p-5 shadow-sm">
+        <summary className="cursor-pointer text-lg font-bold text-orange-700">
+          📚 もっと知りたい人へ（主な用途・Hello World）
+        </summary>
+        <div className="mt-4 space-y-5">
+          <div className="space-y-2">
+            <h3 className="font-bold">主な用途</h3>
+            <ul className="flex flex-wrap gap-2">
+              {language.usage.map((u) => (
+                <li
+                  key={u}
+                  className="rounded-full bg-orange-100 px-3 py-1 text-sm text-orange-800"
+                >
+                  {u}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-2">
+            <h3 className="font-bold">Hello World</h3>
+            <pre className="overflow-x-auto rounded-2xl bg-stone-900 p-4 text-sm text-orange-100">
+              <code>{language.helloWorld}</code>
+            </pre>
+          </div>
+        </div>
+      </details>
+    </PageShell>
   );
 }
